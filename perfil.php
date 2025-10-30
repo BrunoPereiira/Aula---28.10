@@ -103,5 +103,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <a href="index.php">Voltar</a>
         <a href="logout.php">Sair</a>
     </div>
+
+    <?php if (!empty($msg)): ?>
+        <p class="<?= strpos($msg, 'sucesso') !== false ? 'msg-ok' : (strpos($msg, 'erro') !== false ? 'msg-erro' : '') ?>">
+            <?= $msg ?>
+        </p>
+    <?php endif; ?>
+
+    <form method='POST'>
+        <div>
+            <div>
+                <?= strtoupper(substr($user['nome'] !== '' ? $user['nome'] : $user['email'], 0, 1)) ?>
+            </div>
+            <div>
+                <div>
+                    <strong><?htmlspecialchars($user['nome'] ?: 'Sem nome') ?></strong>
+                </div>
+                <div>
+                    <?= htmlspecialchars($user['email']) ?>
+                </div>
+            </div>
+
+            <div>Dados Básicos</div>
+            <div>
+                <label for="nome">Nome</label><br>
+                <input type="text" id="nome" name="nome" value="<?= htmlspecialchars($user['nome']) ?>" required>
+            </div>
+
+            <div>Alterar senha (opcional)</div>
+            <div>
+                <label for="senha_atual">Senha Atual</label><br>
+                <input type="password" id="senha_atual" name="senha_atual" placeholder="Digite apenas se for trocar a senha">
+            </div>
+            <div>
+                <label for="senha_nova">Nova senha</label><br>
+                <input type="password" id="senha_nova" name="senha_nova" minlegth="6">
+            </div>
+            <div>
+                <label for="senha_confirma">Confirmar nova senha</label><br>
+                <input type="password" id="senha_confirmar" name="senha_confirma" minleght="6">
+            </div>
+
+            <div>
+                <button type="submit">Salvar alterações</button>
+            </div>
+    </form>
 </body>
 </html>
